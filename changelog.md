@@ -1,5 +1,123 @@
 # Changelog
 
+## v1.6.0
+
+### Highlights
+
+- Automation runs now open as regular sessions, so you can read their output, inspect changes, and send follow-ups after a run completes.
+- Browse a repository's commit history and open commit diffs, including from commit links in pull requests and activity.
+- Export your settings, keybindings and experiments to a secret GitHub gist and import them on another device from the command palette.
+- The command palette now uses fuzzy search, so short queries like "ghapp" find items such as "github-app".
+- Large forked sessions now open much faster, showing recent turns first with earlier history loading on demand.
+
+### Added
+
+- Added a Reduce motion setting under Settings → Accessibility → Display, letting you follow your system, always reduce motion, or never reduce it
+- Automation runs now open as regular sessions, so you can read their output, inspect changes, and send follow-ups after a run completes
+- Browse a repository's commit history and open commit diffs, including from commit links in pull requests and activity
+- Cmd/Ctrl-click a #section link in the Markdown Live editor to scroll to its heading, and same-file links with a section now scroll in place instead of reopening the file
+- Deep links that start a chat or session can now choose the model, including Auto, and its reasoning effort.
+- Deep links that start a session or send a chat now offer an option to open the request in the composer so you can review and edit it before submitting.
+- Export your settings, keybindings and experiments to a secret GitHub gist and import them on another device from the command palette
+- Hovering a browser, pull request, issue, agent or artifact tab shows a preview card of what's in it, so you can tell tabs apart without switching to them
+- In Assisted mode, plugin extension permission prompts now offer "Always allow" for all sessions, so you no longer re-approve the same extension and capabilities in every new session. Manage or revoke remembered approvals in Settings › Sessions.
+- Markdown previews now let you browse all images in a table with the image viewer, and images in table cells display in the live editor.
+- On Linux, Settings → Themes and graphics now lets you choose a Graphics mode: Shared memory (default), GPU, or Compatibility. GPU can reduce CPU usage on some systems.
+- Pull request confidence assessments from agents are now available to everyone as an opt-in setting, off by default.
+- Right-click a file in the composer's Artifacts list, or use its ellipsis menu, to open it, copy its path or image, or show it in the file manager.
+- Right-clicking a folder in the Files panel now offers Copy path and Copy relative path, and file menus now include Copy relative path.
+- Select a repository owner in the breadcrumb to open an organization or user page with their profile README and a searchable, sortable list of their repositories.
+- The model picker now warns when a model is being retired. Retiring models are grouped under More models, and their retirement date appears in the model details and in the picker footer when one is selected
+- The pull request stack menu now links the stack number to its GitHub page and offers a button to copy the stack link
+
+### Changed
+
+- Agent questions that allow multiple answers now show options as checkboxes, and the recommended option is marked with a muted "(Recommended)" after its text.
+- Connected connector cards in Customize now show "Connected" in words, with the actions menu at the end of the card.
+- Large forked sessions now open much faster, showing recent turns first with an expandable "Earlier history from the original session" section that loads on demand.
+- Long repository and project lists in the Settings navigation now show eight entries with Show more / Show less controls
+- New users now see a simpler sidebar: Issues and Dashboards are hidden by default and remain available under More or through Edit sidebar.
+- Prompt history now uses Up and Down arrow recall in the composer instead of a search overlay, restores your draft when you navigate back, and no longer includes project-agent or automated prompts.
+- The command palette now uses fuzzy search, so short queries like "ghapp" find items such as "github-app".
+- The compact composer now moves Add, dictation and Send to a row below the text once your prompt wraps onto a second line, and the Mode and model menus open aligned to their buttons. Shell mode no longer shifts the text when you type `!`.
+- The sidebar now shows all chats in the Chats group instead of hiding older ones behind Show more / Show less.
+- When GitHub sign-in fails during onboarding, the app now shows clearer error messages and a one-click Try again button that starts a fresh sign-in
+- WSL sessions now show a notice above the composer explaining that they aren't synced to GitHub.com session history and should be continued in the desktop app
+
+### Fixed
+
+- Adding or editing a custom model endpoint now shows inline errors for a missing display name or a missing or invalid Base URL.
+- After reloading a session, a scheduled automation's reply now appears as its own response under its prompt instead of being merged into the previous reply.
+- Autopilot no longer shows the same answer twice when its task completion summary repeats the assistant's preceding reply.
+- Background shell command completion messages no longer appear as raw text in remote conversations
+- Chats opened from automation runs without a project can now open a browser canvas and act on browser tabs you share
+- Choosing a file suggestion with the cursor in the middle of an @ file path no longer leaves the rest of the typed path after the inserted file.
+- Choosing an issue in "Create from…" for a repository that is not yet cloned now starts the session the same way as for a checked-out repository, instead of leaving an unsent /issue-fix draft
+- Clicking a commit in a pull request panel now shows that commit in the Files tab instead of navigating away, and the Files heading no longer covers the toolbar when focused.
+- Customize → Installed now offers Sign in for an MCP server whose authentication refresh failed, instead of continuing to show it as Connected.
+- Disabled checkboxes and radio buttons now dim consistently with their labels, while the reason an option is unavailable, such as a skill that is already installed, stays readable.
+- Dragging a repository group to reorder it in the sidebar no longer stalls when you have many sessions
+- Dragging a tab near the top or bottom of the tab row now moves the tab, instead of sometimes moving the whole window.
+- Dragging the divider between the conversation and the right panel is smoother in long conversations.
+- Find in a session now reveals and highlights matches inside collapsed and truncated messages, such as long initial prompts.
+- Fixed a crash in conversations when a skill call contained an invalid skill name.
+- Fixed a crash in the prompt composer when removing a link with the cursor at the edge of the link.
+- Fixed a crash when opening Excel workbooks with named ranges that point to a missing sheet
+- Fixed a crash when previewing spreadsheets with number formats that wrap quoted text around numbers, such as "$"#,##0" USD".
+- Fixed a false authorization error that could appear when opening the MCP server menu while servers were refreshing.
+- Fixed a remote or WSL chat staying busy after sending a prompt right after stopping a turn
+- Fixed an assistant reply sometimes appearing above the prompt it answered when messages arrived out of order.
+- Fixed blank space appearing above the composer after sending a long, folded prompt that contains many pull request links.
+- Fixed Git operations in GVFS repositories on Windows so they use the system VFS-compatible Git again instead of the bundled Git.
+- Fixed HTML file cards in chat sometimes showing raw HTML source instead of a page preview when a reply has many HTML attachments
+- Fixed Markdown files losing closing emphasis markers before trailing spaces when saving or switching from Live to Raw
+- Fixed pasting certain nested list content into the prompt composer failing and dropping the pasted text
+- Fixed prompt text staying faded after shortening a long, scrolled draft in the composer
+- Fixed pull request workspace fetches timing out while waiting for other Git operations in the same project
+- Fixed Streamer Mode model-name masking for remote sessions.
+- Fixed the first session after launch sometimes dropping Max effort back to the default when the model list was still loading.
+- Fixed the sign-in screen appearing at startup when stored account validation was slow, even though you were still signed in.
+- Fixed workspace creation failing in repositories whose checkout needs Git credentials (such as Git LFS) when the project uses a different GitHub account than the default
+- High contrast mode now draws stronger borders around automations, run history, and other panels and dividers that were previously faint.
+- HTML images, including ones stored relative to the document, now render in the Live Markdown editor instead of appearing as literal text
+- In the compact composer, Add now lines up with the controls below the box, a short draft or recalled prompt no longer stays in two rows, the "Tool permissions limited" notice closes once you trust the repository, queued prompts no longer jump when they're added, and editing a prompt right after sending it no longer moves the chat.
+- Keyboard focus now stays in the Name field when installing a plugin fails, so you can correct the name without clicking back into the dialog
+- Markdown tables nested inside list items now stay rendered as tables in the Live file editor instead of turning into plain text
+- MCP server request prompts now keep the explanatory message readable in long forms, show links as plain text instead of clickable links, and offer a Decline button for URL requests
+- MCP server sign-in no longer reports "Authentication failed" when the sign-in prompt stays open for more than 30 seconds
+- Model provider add and edit forms now stay open until the save is confirmed, and show an inline error with your entries preserved if the save fails.
+- Muted rows and cards in Settings and other dialogs now stand apart from the dialog background in non-GitHub themes.
+- Next Unread (Cmd+U) now reaches unread Projects even when one of their sessions is waiting for your input
+- On Linux, the launcher or dock attention indicator now clears when you return to the app or click a notification.
+- On macOS, the "already running" recovery message now points to the Dock or menu-bar icon instead of a system tray.
+- On macOS, the app window can now be dragged from anywhere on empty areas of the view header, not just the top few pixels.
+- On Windows, the app now offers to restart or quit instead of crashing when its main window can't be created at startup.
+- Opening a link on Linux Wayland (such as Ubuntu 26.04 with GNOME) now more reliably brings the browser to the front instead of showing a "ready" notification.
+- Opening the Label filter on My Work and on pull request and issue lists is now fast in repositories with thousands of labels
+- Opening the Labels picker on a pull request or issue is much faster in repositories with hundreds or thousands of labels.
+- Optional text questions in multi-question agent forms can now be left empty: press Enter, Next, or Send to continue without having to press Skip.
+- Project skills are now discovered in new sessions whose worktree is still being checked out, instead of requiring a manual reload
+- Pulling a local repository over HTTPS now uses the GitHub account you selected for that repository instead of sometimes using a different account.
+- Reasoning effort chosen for a custom provider model is now kept when you reopen or reattach to the session instead of resetting to the default
+- Reopening a long local chat now shows recent messages quickly instead of leaving "Loading history…" visible for minutes
+- Resizing the sidebar is now smoother in long conversations
+- Saving a model provider's API key on Windows no longer fails when Credential Manager rejects the first write.
+- Scheduled session automations that fail to run no longer retry every couple of minutes; they now wait for their next scheduled time
+- Searching Browse in Customize for Word, PowerPoint, Excel or Office now finds the Work IQ plugin.
+- Sending a follow-up message while a session is busy no longer risks a trailing click stopping the session and dropping your message.
+- Session activity and status dots in the sidebar are now visible in Windows High Contrast mode
+- Side chats can now mention files from their parent session's Library with @.
+- SSH hosts running Windows can now use a drive root such as Q:\ as their base path, and the new Save and reconnect button next to the path field applies the change in one step
+- Starting or resuming a session no longer fails after a 30-second wait when account access can't be fully confirmed, such as with an unreadable secondary account credential
+- Switching a running session from Autopilot to Interactive now lets you answer the agent's questions instead of having them declined automatically
+- The Agent menu in a running session now updates when agents finish loading or are removed, instead of staying empty or stale
+- The Changes view no longer fails in shallow clones when the branch's fork point is missing; the needed history is now fetched automatically
+- The composer quota gauge and usage popover now show the quota of the account an SSH, WSL, or sandbox environment session actually uses, instead of the repository's Copilot account.
+- Turning off Copilot Fusion in the model picker now restores your saved model instead of switching to a different one and overwriting your default.
+- Typing /mcp reload in a local session now reloads its MCP servers instead of sending the text as a chat message.
+- You can now select and copy a question's hint on the agent's question cards
+- You can now send messages while a session is still connecting, reconnecting, or resuming. They are queued and sent once the session is ready, instead of Send being disabled.
+
 ## v1.5.0
 
 ### Highlights
