@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.2
+
+### Removed
+
+- WSL sessions no longer show a notice above the composer about not being synced to GitHub.com session history
+
 ## v1.6.0
 
 ### Highlights
