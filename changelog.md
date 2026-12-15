@@ -1,5 +1,55 @@
 # Changelog
 
+## v1.8.0
+
+### Highlights
+
+- MCP Apps are now enabled by default, letting MCP servers show interactive app interfaces in the app.
+- Connector details now show a Learn more link and the provider's MCP endpoint URLs, including regional endpoints.
+- Customize resources from GitHub are now available to all users by default.
+- Library groups can now be collapsed and expanded, with item counts shown on each group heading.
+- Fixed macOS freezes and 100% CPU usage, particularly when browsing Customize.
+
+### Added
+
+- Connector details now show a Learn more link to the provider's documentation and the provider's MCP endpoint URLs, including regional endpoints.
+- MCP Apps are now enabled by default, letting MCP servers show interactive app interfaces in the app.
+
+### Changed
+
+- Customize resources from GitHub are now available to all users by default, and ghapp://air/install links work without waiting on rollout.
+- Library groups can now be collapsed and expanded, with item counts shown on each group heading
+- The Canvas menu in the right panel and the command palette's "Add to panel" now offer "Create a canvas" and "Discover more canvases" in place of the gist/URL and repo import options.
+
+### Fixed
+
+- After rebasing a local worktree session onto a new branch, the Changes view no longer includes unrelated files from the original base.
+- Choosing This computer for a remote-only repository now shows "Cloning..." in the environment picker while the clone runs, instead of continuing to display Cloud.
+- Deleting the first session in an expanded sidebar group no longer makes the sidebar scroll unexpectedly.
+- Dismissing a notification toast with the keyboard now keeps focus visible instead of dropping it to the page.
+- Enable Save when editing only a prompt's model, reasoning effort, or context window.
+- Fixed dev servers such as Vite returning 403 errors for projects in worktrees with long branch names on Windows.
+- Fixed macOS freezes and 100% CPU usage, particularly when browsing Customize.
+- Fixed sessions appearing idle while a message was still being sent when a background request for commands or agents timed out or failed.
+- Fixed the "Open pull request" prompt card overflowing the conversation when a branch name is long in a narrow window; the branch name now truncates and expands again when widened.
+- Fixed the working indicator overlapping a running tool row when a new turn starts right after a reply.
+- Images embedded in comments from files in private repositories now load instead of showing as broken.
+- Images sent from a canvas now show their previews in the conversation instead of appearing broken, including after reloading.
+- Issue and pull request tabs now update their open, closed, or merged status in the background instead of showing stale status until hovered or selected
+- Made terminals open faster on Windows
+- Opening a terminal from the command palette or with /terminal now moves keyboard focus to the terminal instead of leaving it in the chat input
+- Reconnect checkout now works for moved repositories hosted outside GitHub, such as GitLab, Bitbucket, or local-only repositories
+- Renaming a file or folder in the Files tab to change only its letter case (for example notes.md to Notes.md) now works on Windows and macOS instead of failing.
+- Returning to a Project now restores its conversation to the scroll position where you left it.
+- Saved SSH hosts no longer get stuck reconnecting in Settings: when reconnect attempts run out, the error is shown and Connect is available again.
+- Selecting text in the Changes tab while editing a diff and pressing Backspace now deletes the selection instead of leaving the session.
+- Setup, Archive, and Run scripts no longer hang after finishing when a background process keeps their output open, and Stop now reliably ends them on Windows and Unix
+- Skills selected at the start of a prompt now appear as linked references, just like skills selected elsewhere in the prompt.
+- The branch "ahead" badge and Push changes count no longer include commits already on the base branch after merging it into your feature branch.
+- The Changes toolbar no longer shows a stray divider after the branch menu when there are no other controls to its right.
+- Typing in a Project subsession after switching from Changes back to Chat now goes to the subsession's composer instead of the main Project composer.
+- Visual Studio now appears in the Open in menu on Windows systems with non-English locales.
+
 ## v1.7.0
 
 ### Highlights
