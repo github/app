@@ -20,12 +20,6 @@ body:
       label: Affected version or release
       description: Which app version, release tag, or build were you using?
       placeholder: v1.2.3
-  - type: input
-    id: installation_context
-    attributes:
-      label: Installation context
-      description: Where is the app installed, and what scope was affected?
-      placeholder: Installed on octo-org, affecting octo-repo
   - type: textarea
     id: description
     attributes:
